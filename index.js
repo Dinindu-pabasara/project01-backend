@@ -1,6 +1,5 @@
 import express from "express"
 import mongoose from "mongoose"
-import StudentRouter from "./Routre/studentRouter.js"
 import userRouetr from "./Routre/userRouter.js"
 import jwt from "jsonwebtoken";
 import authenticationUser from "./middlewares/authentication.js";
@@ -19,8 +18,6 @@ import productRouter from "./Routre/productRouter.js";
 app.listen(3000,()=>{console.log("server is running on port 3000.....! ")})
 app.use(express.json())                //Request ek 
 app.use(authenticationUser)
-
-app.use("/students",StudentRouter)
 app.use("/users",userRouetr)
 app.use("/products",productRouter)
 
