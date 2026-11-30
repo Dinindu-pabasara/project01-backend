@@ -1,0 +1,64 @@
+import mongoose from "mongoose";
+
+const productSchema =new mongoose.Schema({
+    productId:{
+        type : String,
+        required:true,
+        unique : true
+    },
+    name:{
+        type:String,
+        required:true
+    },
+    altNames:{              //product ekkta tiyan anekuth nam sadaha
+        type: [String],     //string array
+        required:false,
+        default:[]
+    },
+    price:{
+        type:Number,
+        required:true
+    },
+    labelledPrice:{
+        type:Number,
+        required:true
+    },
+    description:{
+        type:String,
+        required:false
+    },
+    images:{
+        type:[String],
+        required:true,
+        default:[
+            "/images/default-product-01.png",
+            "/images/default-product-02.png"
+        ]
+    },
+    brand:{
+        type:String,
+        required:true,
+    },
+    model:{
+        type:String,
+        required:true
+    },
+    category:{
+        type:String,
+        required:true
+    },
+    isAvailable:{
+        type:Boolean,
+        required:true,
+        default:true
+    },
+    stock:{
+        type:Number,
+        required:true,
+        default:0
+    }
+
+})
+
+const product=mongoose.model("Product",productSchema)
+export default product
